@@ -108,7 +108,7 @@
     document.querySelectorAll('.lastfm-chart').forEach(function (el) {
       lastfmTopAlbums(el, {
         username: 'aapljack',
-        apiKey: 'e0de46d270197ba1e7878e99a5b54085',
+        apiKey: 'b0e1322b37733fc5b86ddbe053e953c7',
         period: '1month',
         limit: 5
       });
