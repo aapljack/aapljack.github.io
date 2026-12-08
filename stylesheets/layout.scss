@@ -2,7 +2,6 @@
 ---
 
 @import 'normalize';
-@import 'foundation';
 @import url(https://fonts.googleapis.com/css?family=Roboto+Slab);
 
 // Colors
@@ -20,6 +19,13 @@ $sans-serif: Helvetica, sans-serif;
 
 // Breakpoints
 $sm-breakpoint: 768px;
+$small-only: "only screen and (max-width: 40em)";
+$medium-up: "only screen and (min-width: 40.063em)";
+$large-up: "only screen and (min-width: 64.063em)";
+
+// Layout
+$container-width: 62.5rem;
+$gutter: .9375rem;
 
 @mixin anchor($color,$deco-normal,$deco-hover) {
   a {
@@ -32,26 +38,80 @@ $sm-breakpoint: 768px;
   }
 }
 
+// Base
+// ---------------------------------------- //
+
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-size: 100%;
+  height: 100%;
+}
+
+body {
+  background: #fff;
+  position: relative;
+}
+
+img {
+  display: inline-block;
+  height: auto;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+// Grid
+// ---------------------------------------- //
+
+.container {
+  margin: 0 auto;
+  max-width: $container-width;
+}
+
+.content {
+  display: flow-root;
+  padding: 0 $gutter;
+  @media #{$medium-up} {
+    margin: 0 auto;
+    width: 83.3333333333%;
+  }
+  @media #{$large-up} {
+    width: 66.6666666667%;
+  }
+}
+
+.footer-columns {
+  display: grid;
+  margin: 0 auto;
+  max-width: $container-width;
+  @media #{$medium-up} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.footer-column {
+  padding: 0 $gutter;
+}
+
+// Helpers
+// ---------------------------------------- //
+
 .text-orange {
   color: $orange;
 }
 
-.group {
-  @extend .clearfix;
-}
-
-.pull-right {
-  float: right;
-  margin: 0 0 20px 20px;
-}
-
-.pull-left {
-  float: left;
-  margin: 0 20px 20px 0;
-}
-
-.text-center {
-  text-align: center;
+// Inline SVG icons: sized like Font Awesome, colored via `color` (fill="currentColor")
+.icon {
+  display: inline-block;
+  height: 1em;
+  overflow: visible;
+  vertical-align: -.125em;
+  width: auto;
 }
 
 body {
@@ -155,26 +215,6 @@ section {
         padding: 6px 10px;
       }
     }
-    .permalink {
-      border-top: 1px solid #ededed;
-      display: none;
-      margin-top: 50px;
-      text-align: center;
-      a {
-        background: #fff url('../images/bg-sprite.png') no-repeat 5px -10px;
-        background-size: 20px 20px;
-        display: block;
-        margin: -5px auto 0;
-        padding: 0 5px;
-        width: 20px;
-        height: 10px;
-        text-align: center;
-        text-indent: -9999px;
-        &:hover {
-          background-position: 5px 0px
-        }
-      }
-    }
   }
 }
 
@@ -267,42 +307,6 @@ footer {
       color: $label-border;
       &:hover {
         color: darken($label-border,10%);
-      }
-    }
-  }
-}
-
-// Instagram Photos
-// ---------------------------------------- //
-
-.photo-album {
-  @media (max-width: 767px) {
-    margin-bottom: 20px;
-  }
-}
-.instagram {
-  li {
-    float: left;
-    margin: 0 3% 3% 0;
-    position: relative;
-    width: 31.333333333%;
-    img {
-      border: 5px solid #fff;
-      -moz-box-shadow: 1px 2px 3px rgba(0,0,0,.4);
-      -webkit-box-shadow: 1px 2px 3px rgba(0,0,0,.4);
-      box-shadow: 1px 2px 3px rgba(0,0,0,.4);
-    }
-    @media #{$large-up} {
-      &:nth-child(3n+3) {
-        margin-right: 0;
-      }
-    }
-
-    @media #{$small-only, $medium-only} {
-      margin: 0 4% 4% 0;
-      width: 48%;
-      &:nth-child(2n+2) {
-        margin-right: 0;
       }
     }
   }
