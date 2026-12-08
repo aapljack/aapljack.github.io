@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <link rel="me" href="https://mstdn.social/@aapljack">
 
+  <link rel="preload" href="/fonts/roboto-slab-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/stylesheets/layout.css">
   {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
 
@@ -14,8 +15,8 @@
 
 </head>
 <body{% if page.body-class %} class="{{ page.body-class }}"{% endif %}>
-  <div class="row">
-    <div class="medium-10 medium-offset-1 large-8 large-offset-2 column">
+  <div class="container">
+    <div class="content">
       <header>
         <a href="/" title="Go to Homepage"><img src="/images/logo-large.png" /></a>
       </header>
@@ -23,7 +24,6 @@
     </div>
   </div>
   {% include footer.html %}
-  <script src="https://kit.fontawesome.com/2ec48f5c02.js" crossorigin="anonymous"></script>
   <script src="/javascript/scripts.js"></script>
 </body>
 </html>
