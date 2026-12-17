@@ -101,10 +101,35 @@
       .catch(function () {});
   }
 
+  // Theme toggle
+  // ----------------------------------------
+  // The resolved theme is already on <html data-theme="..."> from the inline
+  // script in default.html — this only wires the button's click.
+
+  function initThemeToggle() {
+    var btn = document.querySelector('.theme-toggle');
+    if (!btn) return;
+
+    function current() {
+      return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    }
+
+    btn.setAttribute('aria-pressed', current() === 'dark' ? 'true' : 'false');
+
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      btn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+    });
+  }
+
   // Init
   // ---------------------------------------- //
 
   function init() {
+    initThemeToggle();
+
     document.querySelectorAll('.lastfm-chart').forEach(function (el) {
       lastfmTopAlbums(el, {
         username: 'aapljack',

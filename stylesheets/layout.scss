@@ -1,6 +1,7 @@
 ---
 ---
 
+@use "sass:color";
 @import 'normalize';
 
 // Roboto Slab (variable, weights 100–900), self-hosted.
@@ -22,14 +23,109 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-// Colors
-$white: #fff;
-$orange: #f17322;
-$brown: #332714;
-$blue: darken(#008CCC,5%);
-$label-body: #f5c9df;
-$label-border: #ec6f9c;
-$text-link: $label-border;
+// =========================================================================
+// Color palette — raw hues. Reference these only in the token layer below,
+// never directly in components.
+// =========================================================================
+$white:      #ffffff;
+$orange:     #f17322;
+$brown:      #332714;
+$blue:       color.adjust(#008ccc, $lightness: -5%);
+$pink-soft:  #f5c9df;
+$pink:       #ec6f9c;
+
+$grey-100:   #ededed;
+$grey-200:   #dddddd;
+$grey-300:   #bbbbbb;
+$grey-500:   #999999;
+$grey-600:   #666666;
+$grey-700:   #555555;
+$grey-800:   #333333;
+
+// =========================================================================
+// Semantic tokens — use these in components. Dark mode changes only this
+// block; nothing in the component styles below needs to know a theme exists.
+//
+// Theme resolution:
+//   1. An inline script in <head> reads localStorage.theme and sets
+//      <html data-theme="light|dark"> before the stylesheet parses.
+//   2. `:root[data-theme="dark"]` wins for an explicit user choice.
+//   3. If JS is disabled, no data-theme is set, so the `@media` fallback
+//      honors the OS preference. `[data-theme="light"]` still forces light.
+// =========================================================================
+@mixin dark-tokens {
+  --surface:             #{$brown};
+  --surface-muted:       #1f1a10;
+  --surface-muted-hover: #2a2316;
+
+  --text-primary:        #{$grey-100};
+  --text-secondary:      #{$grey-300};
+  --text-muted:          #{$grey-500};
+  --text-strong:         #{$white};
+
+  --border-subtle:       #2a2316;
+  --border:              #4a3a24;
+  --border-strong:       #6a5638;
+
+  --link:                #{$pink-soft};
+  --link-hover:          #{$pink};
+  --heading-link:        #4db5e0;
+  --heading-link-hover:  #7fc9ea;
+
+  --accent:              #{$orange};
+  --accent-strong:       #{$pink};
+  --accent-soft:         #5a3344;
+  --on-accent-soft:      #{$grey-100};
+
+  --shadow-inset:        rgba(0, 0, 0, .3);
+
+  color-scheme: dark;
+}
+
+:root {
+  color-scheme: light;
+
+  // Surfaces
+  --surface:             #{$white};
+  --surface-muted:       #{$grey-100};
+  --surface-muted-hover: #{color.adjust($grey-100, $lightness: 5%)};
+
+  // Text
+  --text-primary:        #{$grey-700};
+  --text-secondary:      #{$grey-600};
+  --text-muted:          #{$grey-500};
+  --text-strong:         #{$grey-800};
+
+  // Borders
+  --border-subtle:       #{$grey-100};
+  --border:              #{$grey-200};
+  --border-strong:       #{$grey-300};
+
+  // Links
+  --link:                #{$pink};
+  --link-hover:          #{color.adjust($pink, $lightness: -10%)};
+  --heading-link:        #{$blue};
+  --heading-link-hover:  #{color.adjust($blue, $lightness: -10%)};
+
+  // Accents (decorative)
+  --accent:              #{$orange};
+  --accent-strong:       #{$pink};
+  --accent-soft:         #{$pink-soft};
+  --on-accent-soft:      #{$grey-800};
+
+  // Effects
+  --shadow-inset:        rgba(0, 0, 0, .1);
+}
+
+:root[data-theme="dark"] {
+  @include dark-tokens;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark-tokens;
+  }
+}
 
 // Fonts
 $roboto: 'Roboto Slab', georgia, serif;
@@ -50,7 +146,7 @@ $gutter: .9375rem;
     color: $color;
     text-decoration: $deco-normal;
     &:hover {
-      color: darken($color, 10%);
+      color: color.adjust($color, $lightness: -10%);
       text-decoration: $deco-hover;
     }
   }
@@ -72,7 +168,7 @@ body {
 }
 
 body {
-  background: #fff;
+  background: var(--surface);
   position: relative;
 }
 
@@ -120,7 +216,7 @@ img {
 // ---------------------------------------- //
 
 .text-orange {
-  color: $orange;
+  color: var(--accent);
 }
 
 // Inline SVG icons: sized like Font Awesome, colored via `color` (fill="currentColor")
@@ -132,15 +228,68 @@ img {
   width: auto;
 }
 
+// Theme toggle
+// ---------------------------------------- //
+// Shows the moon in light mode (click → dark), the sun in dark mode (click → light).
+// Icon visibility is driven by the `data-theme` attribute an inline script sets
+// in <head> before CSS parses, so no flash of wrong icon on load.
+
+.theme-toggle {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  height: 40px;
+  justify-content: center;
+  padding: 0;
+  position: fixed;
+  right: 12px;
+  top: 12px;
+  width: 40px;
+  z-index: 10;
+
+  &:hover {
+    background: var(--surface-muted);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  .icon {
+    height: 18px;
+    width: 18px;
+  }
+}
+
+.theme-toggle__icon--sun  { display: none; }
+.theme-toggle__icon--moon { display: block; }
+
+:root[data-theme="dark"] {
+  .theme-toggle__icon--sun  { display: block; }
+  .theme-toggle__icon--moon { display: none; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    .theme-toggle__icon--sun  { display: block; }
+    .theme-toggle__icon--moon { display: none; }
+  }
+}
+
 body {
-  color: #555;
+  color: var(--text-primary);
   font-family: $roboto;
   font-size: 95%;
   line-height: 1.5;
 }
 
 a {
-  color: $text-link;
+  color: var(--link);
 }
 
 ul,li {
@@ -157,10 +306,10 @@ ol {
 
 h1,h2,h3,h4,h5,h6 {
   a {
-    color: $blue;
+    color: var(--heading-link);
     text-decoration: none;
     &:hover {
-      color: darken($blue, 10%);
+      color: var(--heading-link-hover);
       text-decoration: none;
     }
   }
@@ -190,11 +339,11 @@ header {
 }
 section {
   article {
-    border-top: 1px solid #ededed;
+    border-top: 1px solid var(--border-subtle);
     margin-bottom: 50px;
     position: relative;
     h2 {
-      color: $blue;
+      color: var(--heading-link);
       font-size: 200%;
       margin-bottom: 25px;
       @media (max-width: 767px) {
@@ -204,7 +353,7 @@ section {
     .image-block {
       text-align: center;
       p {
-        color: #999;
+        color: var(--text-muted);
         font-size: 90%;
         font-style: italic;
         margin: 5px 0 0 0;
@@ -220,11 +369,11 @@ section {
       margin: -13px 0 30px 0;
       text-align: center;
       span {
-        background: #ededed;
+        background: var(--surface-muted);
         -webkit-border-radius: 5px;
         -moz-border-radius: 5px;
         border-radius: 5px;
-        color: #666;
+        color: var(--text-secondary);
         display: inline-block;
         font-family: $sans-serif;
         font-size: 14px;
@@ -242,40 +391,40 @@ section {
   margin-bottom: -20px;
   text-align: center;
   li {
-    background: #fff;
-    border: 1px solid #ddd;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-left-width: 0;
     display: inline-block;
     &:first-child {
       border-left-width: 1px;
     }
     &.disabled {
-      color: #999;
+      color: var(--text-muted);
     }
     a, span {
       display: block;
       font-size: 15px;
       padding: 10px;
       &.current-page {
-        background: #ededed;
+        background: var(--surface-muted);
       }
     }
     a {
-      color: $blue;
+      color: var(--heading-link);
       text-decoration: none;
       &:hover {
-        background: lighten(#ededed, 5%);
+        background: var(--surface-muted-hover);
       }
     }
   }
 }
 
 footer {
-  background: #ededed;
-  border-top: 1px solid #bbb;
-  border-bottom: 1px solid #bbb;
-  -webkit-box-shadow: inset 0px 1px 5px 0px rgba(0, 0, 0, .1);
-  box-shadow: inset 0px 1px 5px 0px rgba(0, 0, 0, .1);
+  background: var(--surface-muted);
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  -webkit-box-shadow: inset 0 1px 5px 0 var(--shadow-inset);
+  box-shadow: inset 0 1px 5px 0 var(--shadow-inset);
   padding: 40px 20px 20px;
   h2 {
     margin-top: 0;
@@ -313,7 +462,7 @@ footer {
     margin: 5px 0;
   }
   .itemContent {
-    color: #666;
+    color: var(--text-secondary);
     font-size: 85%;
     margin: 5px 0;
   }
@@ -322,9 +471,9 @@ footer {
     font-size: 85%;
     font-weight: bold;
     a {
-      color: $label-border;
+      color: var(--link);
       &:hover {
-        color: darken($label-border,10%);
+        color: var(--link-hover);
       }
     }
   }
@@ -343,22 +492,22 @@ footer {
     padding: 0;
   }
   .itemRow {
-    background: $label-body;
-    border: 4px solid $label-border;
+    background: var(--accent-soft);
+    border: 4px solid var(--accent-strong);
     border-radius: 3px;
-    color: #333;
+    color: var(--on-accent-soft);
     list-style: none;
     margin: 0 0 5px;
     padding: 0;
     a {
-      color: #333;
+      color: var(--on-accent-soft);
       text-decoration: none;
       &:hover {
         text-decoration: underline;
       }
     }
     .itemName {
-      border-bottom: 4px solid $label-border;
+      border-bottom: 4px solid var(--accent-strong);
       padding: 3px 0 10px;
       &:before,
       &:after {
@@ -366,8 +515,8 @@ footer {
       }
     }
     .itemArtist {
-      background: #fff;
-      border: 2px solid $label-border;
+      background: var(--surface);
+      border: 2px solid var(--accent-strong);
       float: left;
       line-height: 1;
       margin: -12px 10%;
@@ -381,7 +530,7 @@ footer {
         border-top: 50px solid transparent;
         /* Go big on the size, and let overflow hide */
         border-bottom: 50px solid transparent;
-        border-left: 40px solid $label-border;
+        border-left: 40px solid var(--accent-strong);
         content: "";
         display: block;
         margin-top: -50px;
@@ -395,7 +544,7 @@ footer {
         border-top: 50px solid transparent;
         /* Go big on the size, and let overflow hide */
         border-bottom: 50px solid transparent;
-        border-right: 40px solid $label-border;
+        border-right: 40px solid var(--accent-strong);
         content: "";
         display: block;
         margin-top: -50px;
@@ -408,7 +557,7 @@ footer {
     }
     .itemPlaycount {
       padding: 10px 0 3px;
-      border-top: 4px solid $label-border;
+      border-top: 4px solid var(--accent-strong);
     }
   }
 }
@@ -417,14 +566,14 @@ footer {
 // ---------------------------------------- //
 
 .game-entry {
-  border-bottom: 6px solid $label-border;
+  border-bottom: 6px solid var(--accent-strong);
   margin-bottom: 50px;
   padding-bottom: 50px;
   position: relative;
   text-align: center;
   &:after {
-    background: $label-border;
-    border: 3px solid #fff;
+    background: var(--accent-strong);
+    border: 3px solid var(--surface);
     border-radius: 50%;
     content: "";
     position: absolute;
@@ -443,14 +592,14 @@ footer {
   }
 }
 .game-entry__panel {
-  background: #ededed;
+  background: var(--surface-muted);
   border-radius: 10px;
   padding: 10px;
   .game-entry__list {
     margin-bottom: 0;
   }
   .game-entry__subheading {
-    background: $white;
+    background: var(--surface);
     border-radius: 10px;
   }
 }
@@ -461,7 +610,7 @@ footer {
   }
 }
 .game-entry__heading {
-  background: #ededed;
+  background: var(--surface-muted);
   border-radius: 10px;
   margin: 10px 0 0;
   padding: 5px;
