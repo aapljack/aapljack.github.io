@@ -402,7 +402,6 @@ header {
   }
   .logo--stacked {
     width: 60%;
-    // max-width: 200px;
   }
   .logo--horizontal {
     display: none;
@@ -419,6 +418,12 @@ section {
     border-top: 1px solid var(--border-subtle);
     margin-bottom: 50px;
     position: relative;
+    &.article--plain {
+      border: 0;
+      h2 {
+        margin-top: 0;
+      }
+    }
     h2 {
       color: var(--heading-link);
       font-size: 200%;
