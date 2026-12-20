@@ -33,7 +33,7 @@ The repo's Pages source must be set to **GitHub Actions** (Settings → Pages). 
 | `javascript/scripts.js` | Theme toggle and the Last.fm chart. No dependencies. |
 | `bin/fetch-elsewhere` | Fetches the footer's Pinboard links into `_data/elsewhere.json` (gitignored). |
 | `images/` | Logo, favicon, and images for posts (`images/posts/`) and consoles (`images/consoles/`). |
-| `fonts/` | Self-hosted Roboto and Roboto Slab (Apache 2.0, see `fonts/LICENSE.txt`). |
+| `fonts/` | Self-hosted Roboto Slab for headings (Apache 2.0, see `fonts/LICENSE.txt`). Body text is Kumbh Sans from Google Fonts. |
 
 ## Styles and theming
 

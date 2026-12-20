@@ -23,72 +23,9 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-// Roboto (variable, weights 100–900), self-hosted. Apache License 2.0.
-@font-face {
-  font-family: 'Roboto';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('/fonts/Roboto-VariableFont_wdth%2Cwght.ttf') format('truetype');
-}
-@font-face {
-  font-family: 'Roboto';
-  font-style: italic;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('/fonts/Roboto-Italic-VariableFont_wdth%2Cwght.ttf') format('truetype');
-}
+@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Kumbh+Sans:wght,YOPQ@100..900,300&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Questrial&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sulphur+Point:wght@300;400;700&display=swap');
-
-.montserrat-400 {
-  font-family: "Montserrat", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-}
-
-.fira-code-400 {
-  font-family: "Fira Code", monospace;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-}
-
-.kumbh-sans-400 {
-  font-family: "Kumbh Sans", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-  font-variation-settings:
-    "YOPQ" 300;
-}
-
-.sulphur-point-light {
-  font-family: "Sulphur Point", sans-serif;
-  font-weight: 300;
-  font-style: normal;
-}
-
-.sulphur-point-regular {
-  font-family: "Sulphur Point", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-.sulphur-point-bold {
-  font-family: "Sulphur Point", sans-serif;
-  font-weight: 700;
-  font-style: normal;
-}
-
-.questrial-regular {
-  font-family: "Questrial", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-$body-text: "Montserrat", sans-serif;
+$body-text: "Kumbh Sans", sans-serif;
 
 // =========================================================================
 // Color palette — raw hues. Reference these only in the token layer below,
@@ -225,7 +162,6 @@ $grey-800:   #333333;
 
 // Fonts
 $roboto-slab: 'Roboto Slab', georgia, serif;
-$roboto:      'Roboto', Helvetica, sans-serif;
 $sans-serif:  Helvetica, sans-serif;
 
 
