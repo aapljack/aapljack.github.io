@@ -1,6 +1,6 @@
 ---
 console: Vectrex
-image: 819px-Vectrex-Console-Set.png
+image: 819px-Vectrex-Console-Set.webp
 games:
   - Armor Attack
   - Berzerk (2) (overlay)

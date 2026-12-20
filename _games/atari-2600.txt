@@ -1,6 +1,6 @@
 ---
 console: Atari 2600
-image: 1280px-Atari-2600-Wood-4Sw-Set.png
+image: 1280px-Atari-2600-Wood-4Sw-Set.webp
 games:
   - Asteriods
   - Dodge 'em

@@ -1,6 +1,6 @@
 ---
 console: TurboGrafx 16
-image: turbografx.png
+image: turbografx.webp
 games:
   - Bonk's Adventure
   - China Warrior

@@ -1,6 +1,6 @@
 ---
 console: Nintendo 64
-image: n64.png
+image: n64.webp
 games:
   - Robotron 64
   - 1080º
