@@ -6,7 +6,7 @@ body-class: post
 <section>
   <article>
     <p class="post-time"><span>{{ page.date | date: "%A, %B %d, %Y" }}</span></p>
-    <h2><a href="{{ post.url }}">{{ page.title }}</a></h2>
+    <h2><a href="{{ page.url }}">{{ page.title }}</a></h2>
     {{ content }}
   </article>
 </section>
