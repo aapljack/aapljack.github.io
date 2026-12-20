@@ -1,6 +1,6 @@
 ---
 console: Atari 7800
-image: 1024px-Atari-7800-Console-Set.png
+image: 1024px-Atari-7800-Console-Set.webp
 games:
   - Food Fight
   - Dig Dug (sealed)

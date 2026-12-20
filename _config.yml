@@ -2,6 +2,7 @@ name: Centerweight
 description: A personal site.
 url: https://centerweight.com
 paginate: 3
+livereload: true
 sass:
   style: :compressed
 plugins:
@@ -10,3 +11,8 @@ plugins:
 collections:
   games:
     output: false
+
+exclude:
+  - README.md
+  - svgo.config.mjs
+  - bin

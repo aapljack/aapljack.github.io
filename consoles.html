@@ -4,7 +4,7 @@ layout: default
 ---
 {% for system in site.games %}
   <div class="game-entry">
-    <img src="/images/consoles/{{ system.image }}" class="game-entry__image">
+    <img src="/images/consoles/{{ system.image }}" class="game-entry__image" alt="{{ system.console }}">
     <h2 class="game-entry__heading">{{ system.console }}</h2>
     <ul class="game-entry__list">
       {% assign games = system.games | sort: game %}

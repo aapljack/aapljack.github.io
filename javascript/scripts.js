@@ -67,44 +67,102 @@
       });
   }
 
-  // Pinboard "Elsewhere" links (RSS via the FeedEk JSON service)
-  // ---------------------------------------- //
+  // Theme toggle
+  // ----------------------------------------
+  // The page starts in the OS theme. The button (or "t") flips between light
+  // and dark. A choice that differs from the OS is saved as an override; a
+  // choice that matches the OS clears it, so the site follows the OS again.
+  // The inline script in default.html applies the starting theme.
 
-  function feedList(el, opts) {
-    var params = new URLSearchParams({
-      url: opts.feedUrl,
-      maxCount: opts.maxCount,
-      dateCulture: 'en',
-      dateFormat: '',
-      offset: 0
+  function initThemeToggle() {
+    var root = document.documentElement;
+    var btn = document.querySelector('.theme-toggle');
+    var mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function osTheme() {
+      return mql && mql.matches ? 'dark' : 'light';
+    }
+
+    function readSaved() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || t === 'light') return t;
+      } catch (e) {}
+      return null;
+    }
+
+    function save(value) {
+      try {
+        if (value) localStorage.setItem('theme', value);
+        else localStorage.removeItem('theme');
+      } catch (e) {}
+    }
+
+    var override = readSaved();
+
+    // An override that matches the OS isn't one: drop it, so the site keeps
+    // following the OS. (Also tidies values saved by the older toggle.)
+    function normalize() {
+      if (override && override === osTheme()) {
+        override = null;
+        save(null);
+      }
+    }
+
+    function render() {
+      var theme = override || osTheme();
+      root.setAttribute('data-theme', theme);
+      if (btn) btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    }
+
+    function toggle() {
+      var next = (override || osTheme()) === 'dark' ? 'light' : 'dark';
+      override = next === osTheme() ? null : next;
+      save(override);
+      render();
+    }
+
+    // Don't steal "t" while someone is typing.
+    function isTyping(el) {
+      if (!el) return false;
+      var tag = el.tagName;
+      return el.isContentEditable || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    }
+
+    normalize();
+    render();
+    if (btn) btn.addEventListener('click', toggle);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 't' && e.key !== 'T') return;
+      // Leave browser shortcuts (Cmd/Ctrl+T, Alt+T) alone.
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+      if (e.defaultPrevented || isTyping(e.target)) return;
+      toggle();
     });
 
-    fetch('https://feed.jquery-plugins.net/load?' + params.toString())
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        if (!data || !data.data) return;
+    // Follow OS changes; aria-pressed stays in sync because render() sets it.
+    if (mql) {
+      var onOSChange = function () { normalize(); render(); };
+      if (mql.addEventListener) mql.addEventListener('change', onOSChange);
+      else if (mql.addListener) mql.addListener(onOSChange);
+    }
 
-        var html = '<ul class="feedEkList">';
-        data.data.forEach(function (item) {
-          html += '<li>' +
-            '<div class="itemTitle"><a href="' + escapeHTML(item.link) + '" target="_blank" rel="noopener">' + item.title + '</a></div>' +
-            '<div class="itemContent">' + item.description + '</div>' +
-            '</li>';
-        });
-        html += '</ul>';
-
-        el.innerHTML = html;
-      })
-      .catch(function () {});
+    // Keep other open tabs in step.
+    window.addEventListener('storage', function (e) {
+      if (e.key === 'theme' || e.key === null) {
+        override = readSaved();
+        render();
+      }
+    });
   }
 
   // Init
   // ---------------------------------------- //
 
   function init() {
+    initThemeToggle();
+
     document.querySelectorAll('.lastfm-chart').forEach(function (el) {
       lastfmTopAlbums(el, {
         username: 'aapljack',
@@ -113,14 +171,6 @@
         limit: 5
       });
     });
-
-    var elsewhere = document.getElementById('elsewhere');
-    if (elsewhere) {
-      feedList(elsewhere, {
-        feedUrl: 'https://feeds.pinboard.in/rss/u:aapljack/t:centerweight',
-        maxCount: 4
-      });
-    }
   }
 
   if (document.readyState === 'loading') {

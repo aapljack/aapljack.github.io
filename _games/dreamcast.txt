@@ -1,6 +1,6 @@
 ---
 console: Sega Dreamcast
-image: dreamcast.png
+image: dreamcast.webp
 games:
   - NBA 2K1
   - Tennis 2K2
