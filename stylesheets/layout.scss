@@ -215,10 +215,18 @@ $gutter: .9375rem;
 html,
 body {
   font-size: 100%;
+}
+
+html {
   height: 100%;
 }
 
+// Column layout: .container grows to fill spare height, so on short
+// pages the footer sits at the bottom of the window, not mid-screen.
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
   background: var(--surface);
   color: var(--text-primary);
   font-family: $body-text;
@@ -239,8 +247,10 @@ img {
 // ---------------------------------------- //
 
 .container {
+  flex: 1 0 auto;
   margin: 0 auto;
   max-width: $container-width;
+  width: 100%;
 }
 
 .content {
@@ -487,6 +497,7 @@ section {
 }
 
 footer {
+  flex-shrink: 0;
   background: var(--surface-muted);
   border-top: 1px solid var(--border-strong);
   -webkit-box-shadow: inset 0 1px 5px 0 var(--shadow-inset);
