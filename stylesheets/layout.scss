@@ -384,6 +384,7 @@ h3 {
   color: var(--primary);
 }
 
+h1,
 h2 {
   font-family: $roboto-slab;
   font-weight: 400;
@@ -394,6 +395,11 @@ h2 {
 header {
   padding: 20px 0 40px;
   text-align: center;
+  // On the home page the logo is wrapped in the page's h1.
+  .site-title {
+    font: inherit;
+    margin: 0;
+  }
   .logo {
     display: inline-block;
     height: auto;
@@ -419,14 +425,17 @@ section {
     position: relative;
     &.article--plain {
       border: 0;
+      h1,
       h2 {
         margin-top: 0;
       }
     }
+    // Post titles: h1 on a post's own page, h2 in the home page list.
+    h1,
     h2 {
       color: var(--heading-link);
       font-size: 150%;
-      margin-bottom: 25px;
+      margin: 0.83em 0 25px;
       @media #{$medium-up} {
         font-size: 200%;
       }
@@ -525,6 +534,16 @@ footer {
   footer {
     padding-top: 30px;
   }
+}
+
+// Hidden from view, still read by screen readers and search engines.
+.visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }
 
 // 404 page

@@ -42,10 +42,20 @@
   <div class="container">
     <div class="content">
       <header>
+        {%- comment -%} The home page and its pagination pages have no title of their own, so the logo is their h1. {%- endcomment -%}
+        {%- if paginator %}
+        <h1 class="site-title">
+          <a href="/" title="Go to Homepage" class="site-logo">
+            <svg class="logo logo--stacked" viewBox="0 0 106 57.09" width="106" height="57" role="img" aria-label="Centerweight"><use href="/images/logo.svg#logo-stacked"/></svg>
+            <svg class="logo logo--horizontal" viewBox="0 0 211.17 29.43" width="211" height="29" role="img" aria-label="Centerweight"><use href="/images/logo.svg#logo-horizontal"/></svg>
+          </a>
+        </h1>
+        {%- else %}
         <a href="/" title="Go to Homepage" class="site-logo">
           <svg class="logo logo--stacked" viewBox="0 0 106 57.09" width="106" height="57" role="img" aria-label="Centerweight"><use href="/images/logo.svg#logo-stacked"/></svg>
           <svg class="logo logo--horizontal" viewBox="0 0 211.17 29.43" width="211" height="29" role="img" aria-label="Centerweight"><use href="/images/logo.svg#logo-horizontal"/></svg>
         </a>
+        {%- endif %}
       </header>
       {{ content }}
     </div>
