@@ -11,3 +11,7 @@ plugins:
 collections:
   games:
     output: false
+
+exclude:
+  - README.md
+  - svgo.config.mjs
