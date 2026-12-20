@@ -8,6 +8,7 @@ Requires Ruby 3.2.2 (see `.ruby-version`) and Bundler.
 
 ```sh
 bundle install
+bin/fetch-elsewhere   # optional: footer "Elsewhere" links (needs curl and jq)
 bundle exec jekyll serve
 ```
 
@@ -16,6 +17,8 @@ The site is served at <http://localhost:4000> and rebuilds on save. Live reload 
 ## Deploy
 
 Anything pushed to `main` is built and published by GitHub Pages. The workflow in `.github/workflows/pages.yml` builds the site with this repo's Gemfile, so production uses the same Jekyll and Sass versions as `bundle exec jekyll serve`. It can also be run by hand from the Actions tab.
+
+The footer's "Elsewhere" links come from Pinboard at build time, since Pinboard's feeds can't be loaded from the browser. The workflow runs daily to pick up new bookmarks. It keeps the last good copy in the Actions cache, so a failed fetch reuses the previous links. With no copy at all, the section is hidden.
 
 The repo's Pages source must be set to **GitHub Actions** (Settings → Pages). The legacy "Deploy from a branch" build ignores the Gemfile and can't compile the stylesheet.
 
@@ -27,7 +30,8 @@ The repo's Pages source must be set to **GitHub Actions** (Settings → Pages). 
 | `_games/` | One file per console for the consoles page (`consoles.html`). Front matter only: `console`, `image`, `games`, `accessories`. |
 | `_layouts/`, `_includes/` | Page templates and the shared footer. |
 | `stylesheets/layout.scss` | All site styles. `_sass/` holds `normalize`. |
-| `javascript/scripts.js` | Theme toggle, Last.fm chart, and the Pinboard "Elsewhere" links. No dependencies. |
+| `javascript/scripts.js` | Theme toggle and the Last.fm chart. No dependencies. |
+| `bin/fetch-elsewhere` | Fetches the footer's Pinboard links into `_data/elsewhere.json` (gitignored). |
 | `images/` | Logo, favicon, and images for posts (`images/posts/`) and consoles (`images/consoles/`). |
 | `fonts/` | Self-hosted Roboto and Roboto Slab (Apache 2.0, see `fonts/LICENSE.txt`). |
 

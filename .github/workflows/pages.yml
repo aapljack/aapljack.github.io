@@ -5,6 +5,9 @@ name: Deploy site to GitHub Pages
 on:
   push:
     branches: [main]
+  # Daily rebuild to pick up new Pinboard links for the footer.
+  schedule:
+    - cron: "17 13 * * *"
   workflow_dispatch:
 
 permissions:
@@ -30,6 +33,28 @@ jobs:
 
       - id: pages
         uses: actions/configure-pages@v6
+
+      # Footer "Elsewhere" links. Start from the last good copy, then try to
+      # refresh it; a failed fetch keeps the cached links. With no cache and
+      # a failed fetch, the footer hides the section.
+      - name: Restore last good Elsewhere links
+        uses: actions/cache/restore@v6
+        with:
+          path: _data/elsewhere.json
+          key: elsewhere-${{ github.run_id }}
+          restore-keys: elsewhere-
+
+      - name: Fetch Elsewhere links from Pinboard
+        id: elsewhere
+        continue-on-error: true
+        run: bin/fetch-elsewhere
+
+      - name: Save Elsewhere links
+        if: steps.elsewhere.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: _data/elsewhere.json
+          key: elsewhere-${{ github.run_id }}
 
       - name: Build with Jekyll
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"

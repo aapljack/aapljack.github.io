@@ -67,40 +67,6 @@
       });
   }
 
-  // Pinboard "Elsewhere" links (RSS via the FeedEk JSON service)
-  // ---------------------------------------- //
-
-  function feedList(el, opts) {
-    var params = new URLSearchParams({
-      url: opts.feedUrl,
-      maxCount: opts.maxCount,
-      dateCulture: 'en',
-      dateFormat: '',
-      offset: 0
-    });
-
-    fetch('https://feed.jquery-plugins.net/load?' + params.toString())
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        if (!data || !data.data) return;
-
-        var html = '<ul class="feedEkList">';
-        data.data.forEach(function (item) {
-          html += '<li>' +
-            '<div class="itemTitle"><a href="' + escapeHTML(item.link) + '" target="_blank" rel="noopener">' + item.title + '</a></div>' +
-            '<div class="itemContent">' + item.description + '</div>' +
-            '</li>';
-        });
-        html += '</ul>';
-
-        el.innerHTML = html;
-      })
-      .catch(function () {});
-  }
-
   // Theme toggle
   // ----------------------------------------
   // The resolved theme is already on <html data-theme="..."> from the inline
@@ -138,14 +104,6 @@
         limit: 5
       });
     });
-
-    var elsewhere = document.getElementById('elsewhere');
-    if (elsewhere) {
-      feedList(elsewhere, {
-        feedUrl: 'https://feeds.pinboard.in/rss/u:aapljack/t:centerweight',
-        maxCount: 4
-      });
-    }
   }
 
   if (document.readyState === 'loading') {

@@ -1,3 +1,6 @@
 .DS_Store
 .sass-cache
 _site
+.jekyll-cache
+# Fetched at build time by bin/fetch-elsewhere
+_data/elsewhere.json
