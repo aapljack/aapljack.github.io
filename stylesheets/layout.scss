@@ -306,19 +306,21 @@ img {
   }
 }
 
-// The icon shows the chosen mode (data-theme-mode): sun = light,
-// moon = dark, monitor = system (also the default before JS runs).
-.theme-toggle__icon { display: none; }
-.theme-toggle__icon--system { display: block; }
+// The icon shows the theme a press switches to: moon while light, sun
+// while dark. The media query covers the moment before data-theme is set.
+.theme-toggle__icon--sun  { display: none; }
+.theme-toggle__icon--moon { display: block; }
 
-:root[data-theme-mode="light"] {
-  .theme-toggle__icon--system { display: none; }
-  .theme-toggle__icon--sun    { display: block; }
+:root[data-theme="dark"] {
+  .theme-toggle__icon--sun  { display: block; }
+  .theme-toggle__icon--moon { display: none; }
 }
 
-:root[data-theme-mode="dark"] {
-  .theme-toggle__icon--system { display: none; }
-  .theme-toggle__icon--moon   { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    .theme-toggle__icon--sun  { display: block; }
+    .theme-toggle__icon--moon { display: none; }
+  }
 }
 
 a {

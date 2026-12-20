@@ -10,19 +10,15 @@
 
   <script>
     // Resolve theme before CSS parses to avoid a flash of the wrong theme.
-    // data-theme: the theme shown (light|dark).
-    // data-theme-mode: the visitor's choice (light|dark|system); system follows the OS.
-    // javascript/scripts.js keeps both in sync afterwards.
+    // A saved theme (localStorage.theme) is an override of the OS setting;
+    // with none, follow the OS. javascript/scripts.js handles changes.
     (function () {
-      var mode = 'system';
-      try {
-        var t = localStorage.getItem('theme');
-        if (t === 'dark' || t === 'light') mode = t;
-      } catch (e) {}
-      var dark = mode === 'dark' ||
-        (mode === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme-mode', mode);
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
 
@@ -35,10 +31,9 @@
 
 </head>
 <body{% if page.body-class %} class="{{ page.body-class }}"{% endif %}>
-  <button class="theme-toggle" type="button" aria-label="Change theme" aria-keyshortcuts="t" title="Change theme (T)">
+  <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" aria-keyshortcuts="t" title="Toggle dark mode (T)">
     <svg class="icon theme-toggle__icon theme-toggle__icon--moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     <svg class="icon theme-toggle__icon theme-toggle__icon--sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-    <svg class="icon theme-toggle__icon theme-toggle__icon--system" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
   </button>
   <div class="container">
     <div class="content">

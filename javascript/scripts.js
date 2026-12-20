@@ -69,57 +69,56 @@
 
   // Theme toggle
   // ----------------------------------------
-  // Three modes: light, dark and system (follow the OS). The inline script in
-  // default.html sets the starting state; render() keeps <html data-theme>,
-  // <html data-theme-mode> and the button's label in sync from then on.
-  // localStorage.theme holds "light" or "dark"; no value means system.
+  // The page starts in the OS theme. The button (or "t") flips between light
+  // and dark. A choice that differs from the OS is saved as an override; a
+  // choice that matches the OS clears it, so the site follows the OS again.
+  // The inline script in default.html applies the starting theme.
 
   function initThemeToggle() {
     var root = document.documentElement;
     var btn = document.querySelector('.theme-toggle');
     var mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-    var NAMES = { light: 'Light', dark: 'Dark', system: 'System' };
 
     function osTheme() {
       return mql && mql.matches ? 'dark' : 'light';
     }
 
-    function savedMode() {
+    function readSaved() {
       try {
         var t = localStorage.getItem('theme');
         if (t === 'dark' || t === 'light') return t;
       } catch (e) {}
-      return 'system';
+      return null;
     }
 
-    var mode = savedMode();
+    function save(value) {
+      try {
+        if (value) localStorage.setItem('theme', value);
+        else localStorage.removeItem('theme');
+      } catch (e) {}
+    }
 
-    function render() {
-      var theme = mode === 'system' ? osTheme() : mode;
-      root.setAttribute('data-theme', theme);
-      root.setAttribute('data-theme-mode', mode);
-      if (btn) {
-        var label = 'Theme: ' + NAMES[mode] + (mode === 'system' ? ' (' + theme + ')' : '');
-        btn.setAttribute('aria-label', label + '. Change theme');
-        btn.title = label + ' \u2014 click or press T to change';
+    var override = readSaved();
+
+    // An override that matches the OS isn't one: drop it, so the site keeps
+    // following the OS. (Also tidies values saved by the older toggle.)
+    function normalize() {
+      if (override && override === osTheme()) {
+        override = null;
+        save(null);
       }
     }
 
-    // Order the cycle so the first press always changes what's on screen:
-    // system -> the opposite of the OS -> the OS theme, pinned -> system.
-    function nextMode() {
-      var os = osTheme();
-      if (mode === 'system') return os === 'dark' ? 'light' : 'dark';
-      if (mode !== os) return os;
-      return 'system';
+    function render() {
+      var theme = override || osTheme();
+      root.setAttribute('data-theme', theme);
+      if (btn) btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
     }
 
-    function cycle() {
-      mode = nextMode();
-      try {
-        if (mode === 'system') localStorage.removeItem('theme');
-        else localStorage.setItem('theme', mode);
-      } catch (e) {}
+    function toggle() {
+      var next = (override || osTheme()) === 'dark' ? 'light' : 'dark';
+      override = next === osTheme() ? null : next;
+      save(override);
       render();
     }
 
@@ -130,20 +129,21 @@
       return el.isContentEditable || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
     }
 
+    normalize();
     render();
-    if (btn) btn.addEventListener('click', cycle);
+    if (btn) btn.addEventListener('click', toggle);
 
     document.addEventListener('keydown', function (e) {
       if (e.key !== 't' && e.key !== 'T') return;
       // Leave browser shortcuts (Cmd/Ctrl+T, Alt+T) alone.
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
       if (e.defaultPrevented || isTyping(e.target)) return;
-      cycle();
+      toggle();
     });
 
-    // Follow OS changes while in system mode.
+    // Follow OS changes; aria-pressed stays in sync because render() sets it.
     if (mql) {
-      var onOSChange = function () { if (mode === 'system') render(); };
+      var onOSChange = function () { normalize(); render(); };
       if (mql.addEventListener) mql.addEventListener('change', onOSChange);
       else if (mql.addListener) mql.addListener(onOSChange);
     }
@@ -151,7 +151,7 @@
     // Keep other open tabs in step.
     window.addEventListener('storage', function (e) {
       if (e.key === 'theme' || e.key === null) {
-        mode = savedMode();
+        override = readSaved();
         render();
       }
     });

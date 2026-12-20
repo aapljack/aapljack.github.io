@@ -46,9 +46,9 @@ Some components have their own tokens. For example, the Last.fm chart uses `--ro
 
 ### Dark mode
 
-The theme button (or the `t` key) cycles through three modes: light, dark and system. System, the default, follows the OS setting, including changes while the page is open. Light and dark are saved in `localStorage` and override the OS. The button's icon shows the current mode: sun, moon or monitor.
+The site starts in the visitor's OS theme and follows OS changes while the page is open. The theme button (or the `t` key) flips between light and dark; its icon shows the theme a press switches to (moon or sun). A choice that differs from the OS is saved in `localStorage` as an override. Switching back to the OS theme clears it, so the site follows the OS again.
 
-An inline script in `_layouts/default.html` sets `data-theme` (the theme shown) and `data-theme-mode` (the visitor's choice) on `<html>` before the stylesheet loads, which avoids a flash of the wrong theme. `javascript/scripts.js` keeps them and the button's label in sync after that.
+An inline script in `_layouts/default.html` sets `data-theme` on `<html>` before the stylesheet loads, which avoids a flash of the wrong theme. `javascript/scripts.js` handles changes after that and keeps the button's `aria-pressed` in sync.
 
 ## Logo
 
