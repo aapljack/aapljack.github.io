@@ -15,7 +15,7 @@ noindex: true
     <p><a href="/">Go to the homepage</a>, or try one of the latest posts:</p>
     <ul class="not-found-posts">
       {%- for post in site.posts limit: 3 %}
-      <li><a href="{{ post.url }}">{{ post.title }}</a> <span class="not-found-posts__date">{{ post.date | date: "%B %Y" }}</span></li>
+      <li><span class="not-found-posts__date">{{ post.date | date: "%B %Y" }}</span> <a href="{{ post.url }}">{{ post.title }}</a></li>
       {%- endfor %}
     </ul>
   </article>
