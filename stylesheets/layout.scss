@@ -515,6 +515,21 @@ footer {
   }
 }
 
+// 404 page
+// ---------------------------------------- //
+
+.not-found-posts {
+  margin: 0 0 20px;
+  li {
+    margin: 0 0 10px;
+  }
+}
+.not-found-posts__date {
+  color: var(--text-muted);
+  font-size: 85%;
+  margin-left: 6px;
+}
+
 // Elsewhere Links
 // ---------------------------------------- //
 
