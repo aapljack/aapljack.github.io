@@ -162,7 +162,6 @@ $grey-800:   #333333;
 
 // Fonts
 $roboto-slab: 'Roboto Slab', georgia, serif;
-$sans-serif:  Helvetica, sans-serif;
 
 
 
@@ -426,7 +425,7 @@ section {
         border-radius: 5px;
         color: var(--text-secondary);
         display: inline-block;
-        font-family: $sans-serif;
+        font-family: $body-text;
         font-size: 14px;
         line-height: 1;
         margin: 0;
@@ -510,7 +509,7 @@ footer {
     margin: 0 0 20px;
   }
   h3 {
-    font-family: $sans-serif;
+    font-family: $body-text;
     font-size: 90%;
     margin: 0;
   }
@@ -523,7 +522,7 @@ footer {
     margin: 5px 0;
   }
   .itemTitle {
-    font-family: $sans-serif;
+    font-family: $body-text;
     font-size: 85%;
     font-weight: bold;
     a {
@@ -539,7 +538,7 @@ footer {
 // ---------------------------------------- //
 
 .lastfm-chart {
-  font-family: $sans-serif;
+  font-family: $body-text;
   font-weight: bold;
   text-align: center;
   ul {
@@ -680,7 +679,7 @@ footer {
 }
 .game-entry__subheading {
   color: var(--game-entry-heading);
-  font-family: $sans-serif;
+  font-family: $body-text;
   font-weight: normal;
   font-size: 16px;
   margin: 0 0 10px;
