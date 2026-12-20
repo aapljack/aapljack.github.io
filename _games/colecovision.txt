@@ -1,6 +1,6 @@
 ---
 console: Colecovision
-image: ColecoVision-wController-L.jpg
+image: 1280px-ColecoVision-wController-L.png
 games:
   - WarGames
   - Super Action Baseball
