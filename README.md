@@ -64,7 +64,7 @@ An inline script in `_layouts/default.html` sets `data-theme` on `<html>` before
 
 ## Logo
 
-`images/logo.svg` is an SVG sprite with two symbols, `logo-stacked` (small screens) and `logo-horizontal` (`$medium-up`). The header loads them with `<use>`. Fills use `var(--primary)` and `var(--accent)`, so the logo follows the theme.
+`images/logo.svg` is an SVG sprite with two symbols, `logo-stacked` (small screens) and `logo-horizontal` (`$small-up`). The header loads them with `<use>`. Fills use `var(--primary)` and `var(--accent)`, so the logo follows the theme.
 
 `logo-stacked.svg` and `logo-horizontal.svg` are the source artwork. To update the logo:
 

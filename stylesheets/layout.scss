@@ -183,8 +183,8 @@ $roboto-slab: 'Roboto Slab', georgia, serif;
 
 
 // Breakpoints
-$medium-up: "only screen and (min-width: 40.063em)";  // ~641px
-$tablet-up: "only screen and (min-width: 48em)";      // 768px
+$small-up: "only screen and (min-width: 40.063em)";   // ~641px
+$medium-up: "only screen and (min-width: 48em)";      // 768px
 $large-up: "only screen and (min-width: 64.063em)";   // ~1025px
 
 // Layout
@@ -255,7 +255,7 @@ img {
 .content {
   display: flow-root;
   padding: 0 $gutter;
-  @media #{$medium-up} {
+  @media #{$small-up} {
     margin: 0 auto;
     width: 83.3333333333%;
   }
@@ -268,7 +268,7 @@ img {
   display: grid;
   margin: 0 auto;
   max-width: $container-width;
-  @media #{$medium-up} {
+  @media #{$small-up} {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -407,7 +407,7 @@ header {
     width: 80%;
     max-width: 500px;
   }
-  @media #{$medium-up} {
+  @media #{$small-up} {
     .logo--stacked { display: none; }
     .logo--horizontal { display: inline-block; }
   }
@@ -427,7 +427,7 @@ section {
       color: var(--heading-link);
       font-size: 150%;
       margin-bottom: 25px;
-      @media #{$tablet-up} {
+      @media #{$medium-up} {
         font-size: 200%;
       }
     }
@@ -547,7 +547,7 @@ footer {
 
 .elsewhere {
   margin-bottom: 20px;
-  @media #{$tablet-up} {
+  @media #{$medium-up} {
     margin-bottom: 0;
   }
   li {
@@ -708,7 +708,7 @@ footer {
 }
 .game-entry__image {
   width: 100%;
-  @media #{$tablet-up} {
+  @media #{$medium-up} {
     width: 512px;
   }
 }
@@ -719,7 +719,7 @@ footer {
   margin: 10px 0 0;
   font-size: 110%;
   padding: 5px;
-  @media #{$medium-up} {
+  @media #{$small-up} {
     font-size: 1.5em;
   }
 }
@@ -735,13 +735,13 @@ footer {
   columns: 100px 2;
   margin: 20px 0;
   text-align: left;
-  @media #{$tablet-up} {
+  @media #{$medium-up} {
     columns: 100px 3;
   }
   li {
     font-size: 90%;
     margin: 0 0 10px;
-    @media #{$medium-up} {
+    @media #{$small-up} {
       font-size: 100%;
     }
   }
