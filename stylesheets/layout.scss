@@ -95,12 +95,11 @@ $body-text: "Montserrat", sans-serif;
 // never directly in components.
 // =========================================================================
 $white:      #ffffff;
-$orange:     #f17322;
-$brown:      #332714;
-$blue:       color.adjust(#008ccc, $lightness: -5%);
+$orange:     #ea580c;
+$blue:       #0073cd;
+$blue-soft:  #4db5e0;
 $pink-soft:  #f5c9df;
 $pink:       #ec6f9c;
-$purple-soft:#b58aff;
 $dark-gray:  #252525;
 
 $grey-100:   #ededed;
@@ -123,30 +122,40 @@ $grey-800:   #333333;
 //      honors the OS preference. `[data-theme="light"]` still forces light.
 // =========================================================================
 @mixin dark-tokens {
-  --surface:             #{$dark-gray};
-  --surface-muted:       #1f1a10;
-  --surface-muted-hover: #2a2316;
+  --surface:                   #{$dark-gray};
+  --surface-muted:             #{$grey-800};
+  --surface-muted-hover:       #{$grey-700};
 
-  --text-primary:        #{$grey-100};
-  --text-secondary:      #{$grey-300};
-  --text-muted:          #{$grey-500};
-  --text-strong:         #{$white};
+  --text-primary:              #{$grey-100};
+  --text-secondary:            #{$grey-300};
+  --text-muted:                #{$grey-500};
 
-  --border-subtle:       #2a2316;
-  --border:              #4a3a24;
-  --border-strong:       #6a5638;
+  --border-subtle:             #{$grey-700};
+  --border:                    #{$grey-700};
+  --border-strong:             #{$grey-600};
 
-  --link:                #{$purple-soft};
-  --link-hover:          #{$pink};
-  --heading-link:        #4db5e0;
-  --heading-link-hover:  #7fc9ea;
+  --link:                      #{$blue-soft};
+  --link-hover:                #{color.adjust($blue-soft, $lightness: -10%)};
+  --heading-link:              #{$pink};
+  --heading-link-hover:        #{color.adjust($pink, $lightness: -10%)};
+  --heading-link-footer:       #{$blue-soft};
+  --heading-link-hover-footer: #{color.adjust($blue-soft, $lightness: -10%)};
 
-  --accent:              #{$orange};
-  --accent-strong:       #{$pink};
-  --accent-soft:         #5a3344;
-  --on-accent-soft:      #{$grey-100};
+  --primary:                   #{$blue-soft};
 
-  --shadow-inset:        rgba(0, 0, 0, .3);
+  --accent:                    #{$pink};
+  --accent-strong:             #{color.adjust($blue, $lightness: 25%)};
+  --accent-soft:               #{$blue};
+  --on-accent-soft:            #{$grey-100};
+
+  --shadow-inset:              rgba(0, 0, 0, .3);
+
+  // Last.fm chart ("On Constant Rotation"): dark-mode overrides.
+  --rotation-bg:               var(--accent-soft);
+  --rotation-border:           var(--accent-strong);
+  --rotation-text:             #{$white}; // 4.85:1 on $blue; no dark color reaches AA
+  --rotation-artist-bg:        #{color.adjust($blue, $lightness: -15%)};
+  --rotation-artist-text:      #{$grey-100};
 
   color-scheme: dark;
 }
@@ -155,35 +164,47 @@ $grey-800:   #333333;
   color-scheme: light;
 
   // Surfaces
-  --surface:             #{$white};
-  --surface-muted:       #{$grey-100};
-  --surface-muted-hover: #{color.adjust($grey-100, $lightness: 5%)};
+  --surface:                   #{$white};
+  --surface-muted:             #{$grey-100};
+  --surface-muted-hover:       #{color.adjust($grey-100, $lightness: 5%)};
 
   // Text
-  --text-primary:        #{$grey-700};
-  --text-secondary:      #{$grey-600};
-  --text-muted:          #{$grey-500};
-  --text-strong:         #{$grey-800};
+  --text-primary:              #{$grey-700};
+  --text-secondary:            #{$grey-600};
+  --text-muted:                #{$grey-500};
 
   // Borders
-  --border-subtle:       #{$grey-100};
-  --border:              #{$grey-200};
-  --border-strong:       #{$grey-300};
+  --border-subtle:             #{$grey-100};
+  --border:                    #{$grey-200};
+  --border-strong:             #{$grey-300};
 
   // Links
-  --link:                #{$purple-soft};
-  --link-hover:          #{color.adjust($pink, $lightness: -10%)};
-  --heading-link:        #{$blue};
-  --heading-link-hover:  #{color.adjust($blue, $lightness: -10%)};
+  --link:                      #{$blue};
+  --link-hover:                #{color.adjust($blue, $lightness: -10%)};
+  --heading-link:              #{$orange};
+  --heading-link-hover:        #{color.adjust($orange, $lightness: -10%)};
+  --heading-link-footer:       #{$blue};
+  --heading-link-hover-footer: #{color.adjust($blue, $lightness: -10%)};
+
+  // Primary
+  --primary:                   #{$blue};
 
   // Accents (decorative)
-  --accent:              #{$orange};
-  --accent-strong:       #{$pink};
-  --accent-soft:         #{$pink-soft};
-  --on-accent-soft:      #{$grey-800};
+  --accent:                    #{$orange};
+  --accent-strong:             #{$pink};
+  --accent-soft:               #{$pink-soft};
+  --on-accent-soft:            #{$grey-800};
 
   // Effects
-  --shadow-inset:        rgba(0, 0, 0, .1);
+  --shadow-inset:              rgba(0, 0, 0, .1);
+
+  // Last.fm chart ("On Constant Rotation"): component tokens.
+  // Default to shared tokens; override here or in dark-tokens to diverge.
+  --rotation-bg:               var(--accent-soft);
+  --rotation-border:           var(--accent-strong);
+  --rotation-text:             var(--on-accent-soft);
+  --rotation-artist-bg:        var(--surface);
+  --rotation-artist-text:      var(--on-accent-soft);
 }
 
 :root[data-theme="dark"] {
@@ -292,7 +313,7 @@ img {
 // Helpers
 // ---------------------------------------- //
 
-.text-orange {
+.text-accent {
   color: var(--accent);
 }
 
@@ -314,7 +335,7 @@ img {
 .theme-toggle {
   align-items: center;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 0px solid var(--border);
   border-radius: 999px;
   color: var(--text-primary);
   cursor: pointer;
@@ -323,8 +344,8 @@ img {
   justify-content: center;
   padding: 0;
   position: fixed;
-  right: 12px;
-  top: 12px;
+  right: 10px;
+  top: 10px;
   width: 40px;
   z-index: 10;
 
@@ -360,6 +381,9 @@ img {
 
 a {
   color: var(--link);
+  &:hover {
+    color: var(--link-hover);
+  }
 }
 
 ul,li {
@@ -385,6 +409,12 @@ h1,h2,h3,h4,h5,h6 {
   }
 }
 
+h1,
+h2,
+h3 {
+  color: $grey-800;
+}
+
 h2 {
   font-family: $roboto-slab;
   font-weight: 400;
@@ -393,18 +423,25 @@ h2 {
 }
 
 header {
-  margin-top: -25px;
-  padding: 0 0 40px;
+  padding: 20px 0 40px;
   text-align: center;
-  @media (max-width: 767px) {
-    margin-top: -13px;
+  .logo {
+    display: inline-block;
+    height: auto;
+    vertical-align: middle;
   }
-  img {
-    width: 100%;
-    max-width: 335px;
-    @media (max-width: 767px) {
-      width: 70%;
-    }
+  .logo--stacked {
+    width: 60%;
+    // max-width: 200px;
+  }
+  .logo--horizontal {
+    display: none;
+    width: 80%;
+    max-width: 500px;
+  }
+  @media #{$medium-up} {
+    .logo--stacked { display: none; }
+    .logo--horizontal { display: inline-block; }
   }
 }
 section {
@@ -480,7 +517,7 @@ section {
       }
     }
     a {
-      color: var(--heading-link);
+      color: var(--link);
       text-decoration: none;
       &:hover {
         background: var(--surface-muted-hover);
@@ -492,13 +529,18 @@ section {
 footer {
   background: var(--surface-muted);
   border-top: 1px solid var(--border-strong);
-  border-bottom: 1px solid var(--border-strong);
   -webkit-box-shadow: inset 0 1px 5px 0 var(--shadow-inset);
   box-shadow: inset 0 1px 5px 0 var(--shadow-inset);
   padding: 40px 20px 20px;
   h2 {
     margin-top: 0;
     position: relative;
+    a {
+      color: var(--heading-link-footer);
+      &:hover {
+        color: var(--heading-link-hover-footer);
+      }
+    }
   }
 }
 
@@ -562,22 +604,22 @@ footer {
     padding: 0;
   }
   .itemRow {
-    background: var(--accent-soft);
-    border: 4px solid var(--accent-strong);
+    background: var(--rotation-bg);
+    border: 4px solid var(--rotation-border);
     border-radius: 3px;
-    color: var(--on-accent-soft);
+    color: var(--rotation-text);
     list-style: none;
     margin: 0 0 5px;
     padding: 0;
     a {
-      color: var(--on-accent-soft);
+      color: var(--rotation-text);
       text-decoration: none;
       &:hover {
         text-decoration: underline;
       }
     }
     .itemName {
-      border-bottom: 4px solid var(--accent-strong);
+      border-bottom: 4px solid var(--rotation-border);
       padding: 3px 0 10px;
       &:before,
       &:after {
@@ -585,8 +627,8 @@ footer {
       }
     }
     .itemArtist {
-      background: var(--surface);
-      border: 2px solid var(--accent-strong);
+      background: var(--rotation-artist-bg);
+      border: 2px solid var(--rotation-border);
       float: left;
       line-height: 1;
       margin: -12px 10%;
@@ -596,11 +638,14 @@ footer {
       text-overflow: ellipsis;
       white-space: nowrap;
       width: 80%;
+      a {
+        color: var(--rotation-artist-text);
+      }
       &:before {
         border-top: 50px solid transparent;
         /* Go big on the size, and let overflow hide */
         border-bottom: 50px solid transparent;
-        border-left: 40px solid var(--accent-strong);
+        border-left: 40px solid var(--rotation-border);
         content: "";
         display: block;
         margin-top: -50px;
@@ -614,7 +659,7 @@ footer {
         border-top: 50px solid transparent;
         /* Go big on the size, and let overflow hide */
         border-bottom: 50px solid transparent;
-        border-right: 40px solid var(--accent-strong);
+        border-right: 40px solid var(--rotation-border);
         content: "";
         display: block;
         margin-top: -50px;
@@ -627,7 +672,7 @@ footer {
     }
     .itemPlaycount {
       padding: 10px 0 3px;
-      border-top: 4px solid var(--accent-strong);
+      border-top: 4px solid var(--rotation-border);
     }
   }
 }
