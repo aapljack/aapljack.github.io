@@ -1,9 +1,12 @@
-# Build the site with the project's own Gemfile (Jekyll 4, Dart Sass) and
-# deploy it to GitHub Pages. Requires Settings → Pages → Source: "GitHub Actions".
+# Build the site with the project's own Gemfile (Jekyll 4, Dart Sass), check it,
+# and deploy it to GitHub Pages. Requires Settings → Pages → Source: "GitHub Actions".
+# Pull requests run the build and checks only; nothing is deployed.
 name: Deploy site to GitHub Pages
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   # Daily rebuild to pick up new Pinboard links for the footer.
   schedule:
@@ -15,16 +18,14 @@ permissions:
   pages: write
   id-token: write
 
-# One deploy at a time; let an in-progress deploy finish.
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+
+      - name: Lint shell scripts
+        run: shellcheck bin/fetch-elsewhere
 
       - uses: ruby/setup-ruby@v1
         with:
@@ -52,7 +53,8 @@ jobs:
         run: bin/fetch-elsewhere
 
       - name: Save Elsewhere links
-        if: steps.elsewhere.outcome == 'success'
+        # Only main's runs refresh the cache the daily deploy falls back on.
+        if: steps.elsewhere.outcome == 'success' && github.event_name != 'pull_request'
         uses: actions/cache/save@v6
         with:
           path: _data/elsewhere.json
@@ -63,11 +65,26 @@ jobs:
         env:
           JEKYLL_ENV: production
 
-      - uses: actions/upload-pages-artifact@v5
+      # Broken internal links or images, missing alt text, invalid HTML.
+      # External links aren't checked: old posts link to sites that are gone.
+      # --swap-urls maps {{ site.url }} links back to local files.
+      - name: Check HTML
+        run: >-
+          bundle exec htmlproofer ./_site
+          --disable-external
+          --swap-urls '^https\://centerweight\.com:'
+
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    # One deploy at a time; let an in-progress deploy finish.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

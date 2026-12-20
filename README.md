@@ -14,9 +14,21 @@ bundle exec jekyll serve
 
 The site is served at <http://localhost:4000> and rebuilds on save. Live reload is enabled in `_config.yml`.
 
+### Checks
+
+Pull requests run these automatically. To run them before pushing:
+
+```sh
+bundle exec jekyll build
+bundle exec htmlproofer ./_site --disable-external --swap-urls '^https\://centerweight\.com:'
+shellcheck bin/fetch-elsewhere   # if shellcheck is installed
+```
+
+html-proofer fails on broken internal links or images, missing `alt` text and invalid HTML. External links aren't checked, because old posts link to sites that no longer exist.
+
 ## Deploy
 
-Anything pushed to `main` is built and published by GitHub Pages. The workflow in `.github/workflows/pages.yml` builds the site with this repo's Gemfile, so production uses the same Jekyll and Sass versions as `bundle exec jekyll serve`. It can also be run by hand from the Actions tab.
+Anything pushed to `main` is built and published by GitHub Pages. The workflow in `.github/workflows/pages.yml` builds the site with this repo's Gemfile, so production uses the same Jekyll and Sass versions as `bundle exec jekyll serve`. It can also be run by hand from the Actions tab. Pull requests into `main` run the same build plus the checks above, but don't deploy.
 
 The footer's "Elsewhere" links come from Pinboard at build time, since Pinboard's feeds can't be loaded from the browser. The workflow runs daily to pick up new bookmarks. It keeps the last good copy in the Actions cache, so a failed fetch reuses the previous links. With no copy at all, the section is hidden.
 
