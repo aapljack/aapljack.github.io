@@ -1,9 +1,58 @@
-This site uses [Jekyll](https://jekyllrb.com/) as the static site generator.
+# Centerweight
 
-## Run Locally
+Source for [centerweight.com](https://centerweight.com), a personal site built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages.
 
-`jekyll serve`
+## Run locally
 
-## Update the Site
+Requires Ruby 3.2.2 (see `.ruby-version`) and Bundler.
 
-Any changes pushed to the `main` branch will be pushed to the live site.
+```sh
+bundle install
+bundle exec jekyll serve
+```
+
+The site is served at <http://localhost:4000> and rebuilds on save. Live reload is enabled in `_config.yml`.
+
+## Deploy
+
+Anything pushed to `main` is built and published by GitHub Pages.
+
+## Project layout
+
+| Path | What it holds |
+|---|---|
+| `_posts/` | Blog posts (`YYYY-MM-DD-title.md`, `layout: post`). The home page paginates them, 3 per page. |
+| `_games/` | One file per console for the consoles page (`consoles.html`). Front matter only: `console`, `image`, `games`, `accessories`. |
+| `_layouts/`, `_includes/` | Page templates and the shared footer. |
+| `stylesheets/layout.scss` | All site styles. `_sass/` holds `normalize`. |
+| `javascript/scripts.js` | Theme toggle, Last.fm chart, and the Pinboard "Elsewhere" links. No dependencies. |
+| `images/` | Logo, favicon, and images for posts (`images/posts/`) and consoles (`images/consoles/`). |
+| `fonts/` | Self-hosted Roboto and Roboto Slab (Apache 2.0, see `fonts/LICENSE.txt`). |
+
+## Styles and theming
+
+Colors are defined in two layers at the top of `stylesheets/layout.scss`:
+
+1. **Palette:** raw Sass colors (`$blue`, `$orange`, `$pink`, greys). Don't use these in component styles.
+2. **Semantic tokens:** CSS custom properties (`--surface`, `--link`, `--accent`, ...) set for light mode in `:root` and for dark mode in `@mixin dark-tokens`. Components use only these, so dark mode works without component changes.
+
+Some components have their own tokens. For example, the Last.fm chart uses `--rotation-*`, which defaults to the shared tokens and can be overridden per theme.
+
+### Dark mode
+
+An inline script in `_layouts/default.html` reads the saved choice from `localStorage` and sets `data-theme` on `<html>` before the stylesheet loads, which avoids a flash of the wrong theme. With no saved choice, the site follows the OS setting. The toggle button saves a choice.
+
+## Logo
+
+`images/logo.svg` is an SVG sprite with two symbols, `logo-stacked` (small screens) and `logo-horizontal` (`$medium-up`). The header loads them with `<use>`. Fills use `var(--primary)` and `var(--accent)`, so the logo follows the theme.
+
+`logo-stacked.svg` and `logo-horizontal.svg` are the source artwork. To update the logo:
+
+1. Rebuild the sprite from the source files, keeping each `<symbol>` id and its `viewBox`. Set each path's `style="fill: var(--primary, …)"` or `var(--accent, …)`.
+2. Minify it with the project's SVGO config:
+
+   ```sh
+   npx svgo --config svgo.config.mjs images/logo.svg
+   ```
+
+   The config turns off `cleanupIds` and `removeHiddenElems`. SVGO's defaults would otherwise delete the symbols, because nothing inside the file references them.
