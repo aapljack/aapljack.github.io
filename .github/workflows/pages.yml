@@ -28,7 +28,9 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          # Ruby version comes from .ruby-version
+          # Newer runner images only ship the latest patch of each Ruby series,
+          # so take the newest 3.2.x here; .ruby-version (3.2.2) is for local use.
+          ruby-version: "3.2"
           bundler-cache: true
 
       - id: pages
