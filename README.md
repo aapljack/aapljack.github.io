@@ -15,7 +15,9 @@ The site is served at <http://localhost:4000> and rebuilds on save. Live reload 
 
 ## Deploy
 
-Anything pushed to `main` is built and published by GitHub Pages.
+Anything pushed to `main` is built and published by GitHub Pages. The workflow in `.github/workflows/pages.yml` builds the site with this repo's Gemfile, so production uses the same Jekyll and Sass versions as `bundle exec jekyll serve`. It can also be run by hand from the Actions tab.
+
+The repo's Pages source must be set to **GitHub Actions** (Settings → Pages). The legacy "Deploy from a branch" build ignores the Gemfile and can't compile the stylesheet.
 
 ## Project layout
 
