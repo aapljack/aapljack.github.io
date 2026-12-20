@@ -44,7 +44,8 @@ The repo's Pages source must be set to **GitHub Actions** (Settings → Pages). 
 | `stylesheets/layout.scss` | All site styles. `_sass/` holds `normalize`. |
 | `javascript/scripts.js` | Theme toggle and the Last.fm chart. No dependencies. |
 | `bin/fetch-elsewhere` | Fetches the footer's Pinboard links into `_data/elsewhere.json` (gitignored). |
-| `images/` | Logo, favicon, and images for posts (`images/posts/`) and consoles (`images/consoles/`). |
+| `favicon.ico`, `apple-touch-icon.png` | Favicon fallback and iOS icon, at the site root where browsers and apps look for them. |
+| `images/` | Logo, SVG favicon, social card, and images for posts (`images/posts/`) and consoles (`images/consoles/`). |
 | `fonts/` | Self-hosted, variable `woff2` fonts (Latin and Latin Extended subsets): Kumbh Sans for body text (SIL OFL, see `fonts/OFL-kumbh-sans.txt`) and Roboto Slab for headings (Apache 2.0, see `fonts/LICENSE.txt`). No third-party font requests. |
 
 ## Styles and theming
