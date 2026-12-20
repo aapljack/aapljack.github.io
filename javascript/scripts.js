@@ -69,22 +69,58 @@
 
   // Theme toggle
   // ----------------------------------------
-  // The resolved theme is already on <html data-theme="..."> from the inline
-  // script in default.html — this wires the button and the "t" shortcut.
+  // Three modes: light, dark and system (follow the OS). The inline script in
+  // default.html sets the starting state; render() keeps <html data-theme>,
+  // <html data-theme-mode> and the button's label in sync from then on.
+  // localStorage.theme holds "light" or "dark"; no value means system.
 
   function initThemeToggle() {
+    var root = document.documentElement;
     var btn = document.querySelector('.theme-toggle');
-    if (!btn) return;
+    var mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    var NAMES = { light: 'Light', dark: 'Dark', system: 'System' };
 
-    function current() {
-      return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    function osTheme() {
+      return mql && mql.matches ? 'dark' : 'light';
     }
 
-    function toggle() {
-      var next = current() === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      btn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+    function savedMode() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || t === 'light') return t;
+      } catch (e) {}
+      return 'system';
+    }
+
+    var mode = savedMode();
+
+    function render() {
+      var theme = mode === 'system' ? osTheme() : mode;
+      root.setAttribute('data-theme', theme);
+      root.setAttribute('data-theme-mode', mode);
+      if (btn) {
+        var label = 'Theme: ' + NAMES[mode] + (mode === 'system' ? ' (' + theme + ')' : '');
+        btn.setAttribute('aria-label', label + '. Change theme');
+        btn.title = label + ' \u2014 click or press T to change';
+      }
+    }
+
+    // Order the cycle so the first press always changes what's on screen:
+    // system -> the opposite of the OS -> the OS theme, pinned -> system.
+    function nextMode() {
+      var os = osTheme();
+      if (mode === 'system') return os === 'dark' ? 'light' : 'dark';
+      if (mode !== os) return os;
+      return 'system';
+    }
+
+    function cycle() {
+      mode = nextMode();
+      try {
+        if (mode === 'system') localStorage.removeItem('theme');
+        else localStorage.setItem('theme', mode);
+      } catch (e) {}
+      render();
     }
 
     // Don't steal "t" while someone is typing.
@@ -94,15 +130,30 @@
       return el.isContentEditable || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
     }
 
-    btn.setAttribute('aria-pressed', current() === 'dark' ? 'true' : 'false');
-    btn.addEventListener('click', toggle);
+    render();
+    if (btn) btn.addEventListener('click', cycle);
 
     document.addEventListener('keydown', function (e) {
       if (e.key !== 't' && e.key !== 'T') return;
       // Leave browser shortcuts (Cmd/Ctrl+T, Alt+T) alone.
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
       if (e.defaultPrevented || isTyping(e.target)) return;
-      toggle();
+      cycle();
+    });
+
+    // Follow OS changes while in system mode.
+    if (mql) {
+      var onOSChange = function () { if (mode === 'system') render(); };
+      if (mql.addEventListener) mql.addEventListener('change', onOSChange);
+      else if (mql.addListener) mql.addListener(onOSChange);
+    }
+
+    // Keep other open tabs in step.
+    window.addEventListener('storage', function (e) {
+      if (e.key === 'theme' || e.key === null) {
+        mode = savedMode();
+        render();
+      }
     });
   }
 

@@ -46,7 +46,9 @@ Some components have their own tokens. For example, the Last.fm chart uses `--ro
 
 ### Dark mode
 
-An inline script in `_layouts/default.html` reads the saved choice from `localStorage` and sets `data-theme` on `<html>` before the stylesheet loads, which avoids a flash of the wrong theme. With no saved choice, the site follows the OS setting. The toggle button saves a choice.
+The theme button (or the `t` key) cycles through three modes: light, dark and system. System, the default, follows the OS setting, including changes while the page is open. Light and dark are saved in `localStorage` and override the OS. The button's icon shows the current mode: sun, moon or monitor.
+
+An inline script in `_layouts/default.html` sets `data-theme` (the theme shown) and `data-theme-mode` (the visitor's choice) on `<html>` before the stylesheet loads, which avoids a flash of the wrong theme. `javascript/scripts.js` keeps them and the button's label in sync after that.
 
 ## Logo
 
