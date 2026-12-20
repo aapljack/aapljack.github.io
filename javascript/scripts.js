@@ -70,7 +70,7 @@
   // Theme toggle
   // ----------------------------------------
   // The resolved theme is already on <html data-theme="..."> from the inline
-  // script in default.html — this only wires the button's click.
+  // script in default.html — this wires the button and the "t" shortcut.
 
   function initThemeToggle() {
     var btn = document.querySelector('.theme-toggle');
@@ -80,13 +80,29 @@
       return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
     }
 
-    btn.setAttribute('aria-pressed', current() === 'dark' ? 'true' : 'false');
-
-    btn.addEventListener('click', function () {
+    function toggle() {
       var next = current() === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
       btn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+    }
+
+    // Don't steal "t" while someone is typing.
+    function isTyping(el) {
+      if (!el) return false;
+      var tag = el.tagName;
+      return el.isContentEditable || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    }
+
+    btn.setAttribute('aria-pressed', current() === 'dark' ? 'true' : 'false');
+    btn.addEventListener('click', toggle);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 't' && e.key !== 'T') return;
+      // Leave browser shortcuts (Cmd/Ctrl+T, Alt+T) alone.
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+      if (e.defaultPrevented || isTyping(e.target)) return;
+      toggle();
     });
   }
 
