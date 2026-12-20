@@ -183,10 +183,9 @@ $roboto-slab: 'Roboto Slab', georgia, serif;
 
 
 // Breakpoints
-$sm-breakpoint: 768px;
-$small-only: "only screen and (max-width: 40em)";
-$medium-up: "only screen and (min-width: 40.063em)";
-$large-up: "only screen and (min-width: 64.063em)";
+$small-up: "only screen and (min-width: 40.063em)";   // ~641px
+$medium-up: "only screen and (min-width: 48em)";      // 768px
+$large-up: "only screen and (min-width: 64.063em)";   // ~1025px
 
 // Layout
 $container-width: 62.5rem;
@@ -215,10 +214,18 @@ $gutter: .9375rem;
 html,
 body {
   font-size: 100%;
+}
+
+html {
   height: 100%;
 }
 
+// Column layout: .container grows to fill spare height, so on short
+// pages the footer sits at the bottom of the window, not mid-screen.
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
   background: var(--surface);
   color: var(--text-primary);
   font-family: $body-text;
@@ -239,14 +246,16 @@ img {
 // ---------------------------------------- //
 
 .container {
+  flex: 1 0 auto;
   margin: 0 auto;
   max-width: $container-width;
+  width: 100%;
 }
 
 .content {
   display: flow-root;
   padding: 0 $gutter;
-  @media #{$medium-up} {
+  @media #{$small-up} {
     margin: 0 auto;
     width: 83.3333333333%;
   }
@@ -259,7 +268,7 @@ img {
   display: grid;
   margin: 0 auto;
   max-width: $container-width;
-  @media #{$medium-up} {
+  @media #{$small-up} {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -392,14 +401,13 @@ header {
   }
   .logo--stacked {
     width: 60%;
-    // max-width: 200px;
   }
   .logo--horizontal {
     display: none;
     width: 80%;
     max-width: 500px;
   }
-  @media #{$medium-up} {
+  @media #{$small-up} {
     .logo--stacked { display: none; }
     .logo--horizontal { display: inline-block; }
   }
@@ -409,12 +417,18 @@ section {
     border-top: 1px solid var(--border-subtle);
     margin-bottom: 50px;
     position: relative;
+    &.article--plain {
+      border: 0;
+      h2 {
+        margin-top: 0;
+      }
+    }
     h2 {
       color: var(--heading-link);
-      font-size: 200%;
+      font-size: 150%;
       margin-bottom: 25px;
-      @media (max-width: 767px) {
-        font-size: 150%;
+      @media #{$medium-up} {
+        font-size: 200%;
       }
     }
     .image-block {
@@ -437,8 +451,6 @@ section {
       text-align: center;
       span {
         background: var(--surface-muted);
-        -webkit-border-radius: 5px;
-        -moz-border-radius: 5px;
         border-radius: 5px;
         color: var(--text-secondary);
         display: inline-block;
@@ -487,9 +499,9 @@ section {
 }
 
 footer {
+  flex-shrink: 0;
   background: var(--surface-muted);
   border-top: 1px solid var(--border-strong);
-  -webkit-box-shadow: inset 0 1px 5px 0 var(--shadow-inset);
   box-shadow: inset 0 1px 5px 0 var(--shadow-inset);
   padding: 40px 20px 20px;
   h2 {
@@ -515,12 +527,28 @@ footer {
   }
 }
 
+// 404 page
+// ---------------------------------------- //
+
+.not-found-posts {
+  margin: 0 0 20px;
+  li {
+    margin: 0 0 10px;
+  }
+}
+.not-found-posts__date {
+  color: var(--text-muted);
+  display: block;
+  font-size: 85%;
+}
+
 // Elsewhere Links
 // ---------------------------------------- //
 
 .elsewhere {
-  @media (max-width: 767px) {
-    margin-bottom: 20px;
+  margin-bottom: 20px;
+  @media #{$medium-up} {
+    margin-bottom: 0;
   }
   li {
     margin: 0 0 20px;
@@ -680,7 +708,7 @@ footer {
 }
 .game-entry__image {
   width: 100%;
-  @media (min-width: $sm-breakpoint) {
+  @media #{$medium-up} {
     width: 512px;
   }
 }
@@ -689,9 +717,10 @@ footer {
   border-radius: 10px;
   color: var(--game-entry-heading);
   margin: 10px 0 0;
+  font-size: 110%;
   padding: 5px;
-  @media #{$small-only} {
-    font-size: 110%;
+  @media #{$small-up} {
+    font-size: 1.5em;
   }
 }
 .game-entry__subheading {
@@ -703,20 +732,17 @@ footer {
   padding: 5px 10px;
 }
 .game-entry__list {
-  -webkit-columns: 100px 2; /* Chrome, Safari, Opera */
-  -moz-columns: 100px 2; /* Firefox */
   columns: 100px 2;
   margin: 20px 0;
   text-align: left;
-  @media (min-width: $sm-breakpoint) {
-    -webkit-columns: 100px 3; /* Chrome, Safari, Opera */
-    -moz-columns: 100px 3; /* Firefox */
+  @media #{$medium-up} {
     columns: 100px 3;
   }
   li {
+    font-size: 90%;
     margin: 0 0 10px;
-    @media #{$small-only} {
-      font-size: 90%;
+    @media #{$small-up} {
+      font-size: 100%;
     }
   }
 }
