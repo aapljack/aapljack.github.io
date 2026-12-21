@@ -16,7 +16,11 @@ defaults:
   - scope:
       path: ""
     values:
-      image: /images/social-card.png
+      image:
+        path: /images/social-card.png
+        width: 1200
+        height: 630
+        alt: Centerweight logo
 
 collections:
   games:
