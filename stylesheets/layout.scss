@@ -476,7 +476,11 @@ section {
 .pagination {
   display: block;
   font-size: 0; // For inline-block to behave
+  // Overlap the footer's top border, and paint above the footer: body is
+  // a flex column, so the footer would otherwise cover these tabs.
   margin-bottom: -20px;
+  position: relative;
+  z-index: 1;
   text-align: center;
   li {
     background: var(--surface);
