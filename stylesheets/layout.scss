@@ -540,6 +540,21 @@ footer {
   }
 }
 
+// Responsive embed: the iframe/video fills the column width and keeps its
+// aspect ratio. 16:9 by default; for others set --embed-ratio on the
+// container, e.g. <div class="embed" style="--embed-ratio: 4 / 3">.
+.embed {
+  margin: 1em 0;
+  iframe,
+  video {
+    aspect-ratio: var(--embed-ratio, 16 / 9);
+    border: 0;
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+}
+
 // Hidden from view, still read by screen readers and search engines.
 .visually-hidden {
   clip-path: inset(50%);

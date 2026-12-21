@@ -63,6 +63,18 @@ The site starts in the visitor's OS theme and follows OS changes while the page 
 
 An inline script in `_layouts/default.html` sets `data-theme` on `<html>` before the stylesheet loads, which avoids a flash of the wrong theme. `javascript/scripts.js` handles changes after that and keeps the button's `aria-pressed` in sync.
 
+### Embedding videos
+
+Wrap an iframe or `<video>` in a `.embed` container. It fills the column width and keeps a 16:9 ratio. Leave the iframe's `width` and `height` attributes off:
+
+```html
+<div class="embed">
+  <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="What the video is" allowfullscreen></iframe>
+</div>
+```
+
+For another shape, set the ratio on the container, for example `<div class="embed" style="--embed-ratio: 4 / 3">`.
+
 ## Logo
 
 `images/logo.svg` is an SVG sprite with two symbols, `logo-stacked` (small screens) and `logo-horizontal` (`$small-up`). The header loads them with `<use>`. Fills use `var(--primary)` and `var(--accent)`, so the logo follows the theme.
