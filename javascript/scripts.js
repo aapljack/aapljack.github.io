@@ -113,6 +113,11 @@
       var theme = override || osTheme();
       root.setAttribute('data-theme', theme);
       if (btn) btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+      // Match the browser toolbar to the chosen theme, not just the OS one.
+      var surface = getComputedStyle(root).getPropertyValue('--surface').trim();
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+        m.setAttribute('content', surface);
+      });
     }
 
     function toggle() {
